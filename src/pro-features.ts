@@ -29,4 +29,9 @@ export const PRO_FEATURES: WhatProFeature[] = [
 		line: 'Ctrl or Cmd + S saves the search, and the command "Run a saved search" runs it again.',
 		gate: { file: 'src/main.ts', text: "needsPro('Saved searches are')" },
 	},
+	{
+		id: 'copy-links',
+		line: 'The command "Copy matching note links" copies the matching note paths as a Markdown wikilink list.',
+		gate: { file: 'src/main.ts', text: "needsPro('Copying matching note links is')" },
+	},
 ];

@@ -518,3 +518,9 @@ export function toMarkdownList(hits: Hit[], query: string): string {
 	const lines = hits.map((h) => `- [[${h.path.replace(/\.md$/i, '')}|${h.title}]]`);
 	return `Search: \`${query.replace(/`/g, "'")}\` (${hits.length} notes)\n\n${lines.join('\n')}\n`;
 }
+
+/** Matching note paths as a clean Markdown wikilink list, one per line. */
+export function toWikilinkList(hits: Hit[]): string {
+	if (hits.length === 0) return '';
+	return `${hits.map((h) => `- [[${h.path.replace(/\.md$/i, '')}]]`).join('\n')}\n`;
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { linkTarget, makeResolver, parseDateSpec, parseLocalTime, parseQuery, previewLine, search, toMarkdownList, tokenize, type NoteData } from '../src/query';
+import { linkTarget, makeResolver, parseDateSpec, parseLocalTime, parseQuery, previewLine, search, toMarkdownList, toWikilinkList, tokenize, type NoteData } from '../src/query';
 
 const now = new Date(2026, 9, 10, 12, 0).getTime();
 const day = (y: number, m: number, d: number): number => new Date(y, m - 1, d).getTime();
@@ -174,5 +174,13 @@ describe('helpers', () => {
 	it('toMarkdownList writes one wiki link per note', () => {
 		const md = toMarkdownList([{ path: 'P/A b.md', title: 'A b', created: 0, modified: 0, score: 1, preview: '' }], 'tag:`x`');
 		expect(md).toBe("Search: `tag:'x'` (1 notes)\n\n- [[P/A b|A b]]\n");
+	});
+	it('toWikilinkList writes clean note path wikilinks without a header', () => {
+		expect(toWikilinkList([])).toBe('');
+		const list = toWikilinkList([
+			{ path: 'Projects/Plan.md', title: 'Plan', created: 0, modified: 0, score: 2, preview: '' },
+			{ path: 'Notes/Summary.MD', title: 'Summary', created: 0, modified: 0, score: 1, preview: '' },
+		]);
+		expect(list).toBe('- [[Projects/Plan]]\n- [[Notes/Summary]]\n');
 	});
 });

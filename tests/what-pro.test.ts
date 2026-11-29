@@ -24,8 +24,8 @@ const demo = (id: string): HTMLElement => {
 };
 
 describe('What Pro adds: feature list', () => {
-	it('lists the 5 Pro features of the plugin, one line each', () => {
-		expect(PRO_FEATURES.map((f) => f.id)).toEqual(['or', 'not', 'property', 'list', 'saved']);
+	it('lists the 6 Pro features of the plugin, one line each', () => {
+		expect(PRO_FEATURES.map((f) => f.id)).toEqual(['or', 'not', 'property', 'list', 'saved', 'copy-links']);
 		for (const f of PRO_FEATURES) expect(f.line).toMatch(/^[A-Z].{20,160}\.$/);
 		expect(whatProFeatures().map((f) => f.line)).toEqual(PRO_FEATURES.map((f) => f.line));
 	});
@@ -87,6 +87,10 @@ describe('What Pro adds: demos on sample notes', () => {
 
 	it('saved searches: the list of the command with the count of each search', () => {
 		expect(code(demo('saved'))).toBe('1. tag:project  (2 notes)\n2. [status:open]  (2 notes)\n3. modified:2026-10  (5 notes)');
+	});
+
+	it('copy-links: the clean wikilink list for the matching notes', () => {
+		expect(code(demo('copy-links'))).toBe('- [[Projects/Search plan]]\n- [[Meetings/Kickoff]]');
 	});
 
 	it('the demos never turn Pro on: the free result of a Pro query stays blocked', () => {

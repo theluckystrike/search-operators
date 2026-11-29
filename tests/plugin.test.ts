@@ -1,11 +1,14 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { App } from 'obsidian-test-mocks/obsidian';
 import SearchOperatorsPlugin from '../src/main';
 import { PRO_UI, SPONSORS, bindPro, isPro, onProChange, resetPro } from '../src/pro';
 import { DEFAULT_SETTINGS, normalizeSettings, savedList } from '../src/settings';
 import manifest from '../manifest.json';
 
-afterEach(() => resetPro());
+afterEach(() => {
+	resetPro();
+	vi.restoreAllMocks();
+});
 
 /** A stand-in for the SponsorsManager: only isPro and onChange, which the facade uses. */
 function fakeManager(start: boolean) {
@@ -55,6 +58,32 @@ describe('SearchOperatorsPlugin', () => {
 		expect(await plugin.saveSearch('tag:x')).toBe(true);
 		expect(await plugin.saveSearch('tag:x')).toBe(true);
 		expect(plugin.settings.savedSearches).toBe('tag:x');
+	});
+
+	it('copyMatchingLinks is gated behind Pro and copies matching note paths as wikilinks', async () => {
+		const app = App.createConfigured__({ files: {} });
+		const plugin = new SearchOperatorsPlugin(app as never, manifest as never);
+		const writeText = vi.fn().mockResolvedValue(undefined);
+		Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+		plugin.lastResult = {
+			hits: [
+				{ path: 'Projects/Alpha.md', title: 'Alpha', created: 0, modified: 0, score: 1, preview: '' },
+				{ path: 'Beta.md', title: 'Beta', created: 0, modified: 0, score: 1, preview: '' },
+			],
+			errors: [],
+			blocked: [],
+			empty: false,
+		};
+
+		expect(await plugin.copyMatchingLinks()).toBe(0);
+		expect(writeText).not.toHaveBeenCalled();
+
+		bindPro(fakeManager(true) as never);
+		expect(await plugin.copyMatchingLinks()).toBe(2);
+		expect(writeText).toHaveBeenCalledWith('- [[Projects/Alpha]]\n- [[Beta]]\n');
+
+		plugin.lastResult = { hits: [], errors: [], blocked: [], empty: false };
+		expect(await plugin.copyMatchingLinks()).toBe(0);
 	});
 });
 

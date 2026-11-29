@@ -3,7 +3,7 @@
 import type { App } from 'obsidian';
 import type { SponsorsManager } from './license/index';
 import { demoText, showWhatProAdds, type WhatProDemoFeature, type WhatProModal } from './license/github-obsidian';
-import { parseQuery, search, toMarkdownList, type NoteData, type SearchResult } from './query';
+import { parseQuery, search, toMarkdownList, toWikilinkList, type NoteData, type SearchResult } from './query';
 import { PRO_FEATURES } from './pro-features';
 import { PRO_UI, SPONSORS } from './pro';
 import { DEFAULT_SETTINGS, savedList } from './settings';
@@ -63,6 +63,10 @@ const DEMOS: Record<string, (el: HTMLElement) => void> = {
 		const saved = savedList({ ...DEFAULT_SETTINGS, savedSearches: 'tag:project\n[status:open]\nmodified:2026-10' });
 		const rows = saved.map((q, i) => `${i + 1}. ${q}  (${runSample(q, true).hits.length} notes)`);
 		demoText(el, 'The command "Run a saved search" lists the saved searches. Select one to run it:', rows.join('\n'));
+	},
+	'copy-links': (el) => {
+		const query = 'tag:project';
+		demoText(el, `The wikilink list copied for the query ${query}:`, toWikilinkList(runSample(query, true).hits).trimEnd());
 	},
 };
 

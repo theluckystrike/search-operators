@@ -3,7 +3,7 @@ import type { SponsorsManager } from './license/index';
 import { WHAT_PRO_TITLE, createGitHubSponsors } from './license/github-obsidian';
 import { OperatorSearchModal } from './modal';
 import { SPONSORS, bindPro, bindWhatPro, isPro, resetPro, proNotice } from './pro';
-import { needsContent, parseQuery, search, toMarkdownList, type NoteData, type Query, type SearchResult } from './query';
+import { needsContent, parseQuery, search, toMarkdownList, toWikilinkList, type NoteData, type Query, type SearchResult } from './query';
 import { DEFAULT_SETTINGS, SearchOperatorsSettingTab, normalizeSettings, savedList, type SearchOperatorsSettings } from './settings';
 import { setupHello } from './hello/index';
 import WHATS_NEW from './whats-new.json';
@@ -59,6 +59,7 @@ export default class SearchOperatorsPlugin extends Plugin {
 			checkCallback: (checking) => this.withActive(checking, (f) => `linkedfrom:[[${f.path.replace(/\.md$/i, '')}]] `),
 		});
 		this.addCommand({ id: 'run-saved', name: 'Run a saved search', callback: () => this.openSaved() });
+		this.addCommand({ id: 'copy-matching-links', name: 'Copy matching note links', callback: () => void this.copyMatchingLinks() });
 		// Opens only on this command, the settings button or the link in the Pro notice. Never at startup.
 		this.addCommand({ id: 'what-pro-adds', name: WHAT_PRO_TITLE, callback: () => this.openWhatPro() });
 		this.registerEvent(this.app.vault.on('delete', (f) => this.texts.delete(f.path)));
@@ -103,6 +104,22 @@ export default class SearchOperatorsPlugin extends Plugin {
 		const r = this.run(parseQuery(query, Date.now()));
 		await this.insertText(toMarkdownList(r.hits, query.trim()));
 		return r.hits.length;
+	}
+
+	/** Pro: copies all matching note paths from the current query as a clean Markdown wikilink list to the clipboard. */
+	async copyMatchingLinks(): Promise<number> {
+		if (!isPro()) {
+			needsPro('Copying matching note links is');
+			return 0;
+		}
+		const hits = this.lastResult?.hits ?? [];
+		if (hits.length === 0) {
+			new Notice('No matching notes to copy. Run a search first.');
+			return 0;
+		}
+		await navigator.clipboard.writeText(toWikilinkList(hits));
+		new Notice(`Copied ${hits.length} ${hits.length === 1 ? 'note link' : 'note links'} to the clipboard.`);
+		return hits.length;
 	}
 
 	private withActive(checking: boolean, query: (f: TFile) => string): boolean {

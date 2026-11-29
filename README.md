@@ -6,7 +6,7 @@ The core search of Obsidian 1.14 has `file:`, `path:`, `content:`, `tag:`, `line
 
 <img src="https://raw.githubusercontent.com/theluckystrike/search-operators/HEAD/docs/search-operators.gif" alt="Type a query and each operator narrows the list" width="720">
 
-Free searches by dates, links, tags, and paths, with result previews. Pro costs $15 one time or $5 a month. Choose [GitHub Sponsors](https://github.com/sponsors/theluckystrike?frequency=one-time&metadata_source=search-operators) or the [$15 one-time offer](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=666162&metadata_source=search-operators).
+Free searches by dates, links, tags, and paths, with result previews. Pro costs $15 one time or $5 a month. Choose [GitHub Sponsors](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=666162&frequency=one-time&metadata_source=search-operators) or the [$15 one-time offer](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=666162&metadata_source=search-operators).
 
 ## Quick start
 
@@ -88,7 +88,7 @@ Press Ctrl or Cmd + S in the modal to save the query. The command "Run a saved s
 
 Open Settings, then Community plugins, then Browse, and search for "Search Operators". Select Install, then Enable.
 
-To install by hand, download `main.js`, `manifest.json` and `styles.css` from the latest release. Put the three files in `<vault>/.obsidian/plugins/search-operators/`. Restart Obsidian or reload the list of community plugins, then turn on Search Operators.
+To install by hand, download `main.js`, `manifest.json` and `styles.css` from the latest release into `<vault>/.obsidian/plugins/search-operators/`, then reload community plugins and enable Search Operators.
 
 ## Usage
 
@@ -150,7 +150,7 @@ Dataview can list notes by date and by link, but you write each query in a code 
 
 ### Does it work on a phone?
 
-The plugin is not marked desktop only, and the modal uses the same suggestion list as the quick switcher. We test it on the desktop app only, not on a phone. Please report a problem on a phone in the issue tracker.
+The plugin is not desktop only, and the modal uses the quick switcher list. We test on desktop only; report phone issues in the issue tracker.
 
 ### How are the date ranges counted?
 
@@ -165,8 +165,12 @@ The command "What Pro adds" shows each with a demo.
 - Put OR between two groups of terms to find the notes that match either group.
 - Put a minus sign before a word or an operator to leave out the notes that match it.
 - Property operators find notes by a property value, for example [status:done] or [priority:>5].
+
+More Pro tools:
+
 - Ctrl or Cmd + Shift + Enter writes the results into the open note as a Markdown list of links.
 - Ctrl or Cmd + S saves the search, and the command "Run a saved search" runs it again.
+- The command "Copy matching note links" copies the matching note paths as a Markdown wikilink list.
 
 Sponsor $5 a month, or $15 once. When you have paid $15 in total, Pro stays on.
 
@@ -176,7 +180,7 @@ The core features are free. Pro features need a GitHub Sponsors sponsorship of t
 
 [One payment turns on Pro in every NoteMods plugin](https://notemods.com/pro/).
 
-GitHub handles the payment. Sponsor at https://github.com/sponsors/theluckystrike?frequency=one-time&metadata_source=search-operators. You need no account for the free features. Pro needs the GitHub account that sponsors.
+GitHub handles the payment. Sponsor at https://notemods.com/pro/go?p=search-operators&s=readme. You need no account for the free features. Pro needs the GitHub account that sponsors.
 
 Until you select "Sign in with GitHub" in the settings, Search Operators makes no network requests. Sign in uses the GitHub device flow. Search Operators sends its public client ID and the scope `read:user` to `https://github.com/login/device/code` and shows you a code. While you enter the code at https://github.com/login/device, it asks `https://github.com/login/oauth/access_token` every few seconds to check the sign-in status. The scope permits profile reads only. GitHub needs this access to show the sponsorship tier. It grants no repository scope and no write access.
 
