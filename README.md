@@ -148,14 +148,6 @@ Omnisearch ranks notes by how well their words match, and it has filters for the
 
 Dataview can list notes by date and by link, but you write each query in a code block in a note and it shows the list there. Search Operators is a quick search: you type, you see the list, and you open a note. Nothing goes into your notes.
 
-### Does it work on a phone?
-
-The plugin is not desktop only, and the modal uses the quick switcher list. We test on desktop only; report phone issues in the issue tracker.
-
-### How are the date ranges counted?
-
-A day starts at midnight in the time zone of your device. A range such as `created:2026-09-01..2026-09-30` starts at the first midnight and ends at the midnight after the last day. A relative range such as `modified:last-7d` starts exactly seven days before the moment you type, and has no end, so a note you change while the modal is open still counts.
-
 ## Pro
 
 The command "What Pro adds" shows each with a demo.
@@ -173,6 +165,17 @@ More Pro tools:
 - The command "Copy matching note links" copies the matching note paths as a Markdown wikilink list.
 
 Sponsor $5 a month, or $15 once. When you have paid $15 in total, Pro stays on.
+
+## NoteMods Pro
+
+One sponsorship unlocks Pro in this plugin and across the full NoteMods collection. Lock in the $15 lifetime tier on [GitHub Sponsors](https://github.com/sponsors/theluckystrike) before December 31, when the lifetime price moves from $15 to $29.
+
+| Plan | Price | Included |
+| --- | --- | --- |
+| Free | $0 | Core features with no account required |
+| NoteMods Pro | $5 monthly or $15 lifetime through Dec 31 ($29 after) | All Pro features in this plugin and every NoteMods plugin |
+
+Explore the [NoteMods starter vault](https://notemods.com/starter-vault/) or use the [quick install guide](https://notemods.com/install-now/) to get set up in minutes.
 
 ## Payment, account and network
 
