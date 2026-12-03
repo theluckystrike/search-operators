@@ -11,7 +11,7 @@ Free searches by dates, links, tags, and paths, with result previews. Pro costs 
 ## Quick start
 
 1. Open the command palette and run "Search notes with operators". You can also select the search icon in the ribbon.
-2. Type this query:
+2. Type this query.
 
 ```text
 modified:last-7d
@@ -98,7 +98,7 @@ To install by hand, download `main.js`, `manifest.json` and `styles.css` from th
 
 The line above the results shows the count, or a message when an operator has a problem. A bad date shows the date forms that work. A query with an invalid operator value returns no results. An empty query shows a short list of examples.
 
-Some queries to start with:
+Try these starter queries.
 
 - `modified:last-7d tag:#project`: project notes you changed this week.
 - `created:2026-10 path:Daily`: daily notes of October.
@@ -158,7 +158,7 @@ The command "What Pro adds" shows each with a demo.
 - Put a minus sign before a word or an operator to leave out the notes that match it.
 - Property operators find notes by a property value, for example [status:done] or [priority:>5].
 
-More Pro tools:
+Pro also adds these workflow actions.
 
 - Ctrl or Cmd + Shift + Enter writes the results into the open note as a Markdown list of links.
 - Ctrl or Cmd + S saves the search, and the command "Run a saved search" runs it again.
@@ -168,14 +168,15 @@ Sponsor $29 once or $9 a month. When you have paid $29 in total, Pro stays on.
 
 ## NoteMods Pro
 
-One sponsorship activates Pro in this plugin and across every NoteMods plugin. After 150 licenses sold, the $15 founding tier is closed. The current lifetime price is $29 once on [GitHub Sponsors](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565), before the next tier moves to $49 and then $79.
+One sponsorship activates Pro in this plugin and across every NoteMods plugin. After 150 licenses sold, the $15 founding tier is closed. Choose [$29 once](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565) for lifetime access or [$9 a month](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690564&frequency=recurring) on GitHub Sponsors, before the next tier moves to $49 and then $79.
 
 | Plan | Price | Included |
 | --- | --- | --- |
 | Free | $0 | Core features with no account required |
-| NoteMods Pro | $29 once (next tier $49, then $79) | All Pro features in this plugin and every NoteMods plugin |
+| NoteMods Pro | $29 once or $9 a month (next tier $49, then $79) | All Pro features in this plugin and every NoteMods plugin |
 
-Explore the [NoteMods starter vault](https://notemods.com/starter-vault/) or use the [quick install guide](https://notemods.com/install-now/) to get set up in minutes.
+Browse more utilities in [NoteMods tools](https://notemods.com/tools/), explore the [NoteMods starter vault](https://notemods.com/starter-vault/), or use the [quick install guide](https://notemods.com/install-now/) to get set up in minutes.
+
 ## Payment, account and network
 
 The core features are free. Pro features need a GitHub Sponsors sponsorship of theluckystrike: $9 a month or more, or $29 once. A total payment of $29 meets the payment requirement for Pro without further payment. Sign-in and the checks below still apply. Your notes stay readable and editable with or without Pro.
@@ -192,7 +193,7 @@ After a successful check, Pro can work offline for up to 14 days. Sign out or a 
 
 ## Support
 
-Plugin page: [search-operators](https://notemods.com/plugins/search-operators/).
+Visit the [search-operators plugin page](https://notemods.com/plugins/search-operators/) for documentation and related plugins.
 
 Report bugs and ask for features in the issue tracker of this repository.
 

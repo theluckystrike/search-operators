@@ -20,6 +20,7 @@ export class OperatorSearchModal extends SuggestModal<Hit> {
 	private lastQuery = '';
 	private terms: string[] = [];
 	private ready = false;
+	private closed = false;
 
 	constructor(
 		app: App,
@@ -59,12 +60,27 @@ export class OperatorSearchModal extends SuggestModal<Hit> {
 	}
 
 	onOpen(): void {
+		this.closed = false;
 		void super.onOpen();
 		if (this.initial) this.inputEl.value = this.initial;
-		void this.plugin.loadNotes().then(() => {
-			this.ready = true;
-			this.inputEl.dispatchEvent(new Event('input'));
-		});
+		void this.plugin
+			.loadNotes()
+			.then(() => {
+				if (this.closed) return;
+				this.ready = true;
+				this.inputEl.dispatchEvent(new Event('input'));
+			})
+			.catch(() => {
+				if (this.closed) return;
+				this.ready = true;
+				this.statusEl.setText('Could not read all notes. Showing cached results.');
+				this.statusEl.toggleClass('is-warning', true);
+			});
+	}
+
+	onClose(): void {
+		this.closed = true;
+		super.onClose();
 	}
 
 	private selectedHit(): Hit | null {
