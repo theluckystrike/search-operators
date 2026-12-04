@@ -168,7 +168,7 @@ Sponsor $29 once or $9 a month. When you have paid $29 in total, Pro stays on.
 
 ## NoteMods Pro
 
-One sponsorship activates Pro in this plugin and across every NoteMods plugin. After 150 licenses sold, the $15 founding tier is closed. Choose [$29 once](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565) for lifetime access or [$9 a month](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690564&frequency=recurring) on GitHub Sponsors, before the next tier moves to $49 and then $79.
+One sponsorship activates Pro in this plugin and across every NoteMods plugin. After 150 licenses sold, the founding tier is closed. Choose [$29 once](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565) for lifetime access or [$9 a month](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690564&frequency=recurring) on GitHub Sponsors, before the next tier moves to $49 and then $79.
 
 | Plan | Price | Included |
 | --- | --- | --- |
