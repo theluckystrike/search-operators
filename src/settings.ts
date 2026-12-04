@@ -1,5 +1,5 @@
 import { PluginSettingTab, type SettingDefinitionItem } from 'obsidian';
-import { sponsorsSettingItemsWithWhatPro } from './license/github-obsidian';
+import { proValueCardSettingItem, sponsorsSettingItemsWithWhatPro } from './license/github-obsidian';
 import { PRO_UI, isPro } from './pro';
 import type SearchOperatorsPlugin from './main';
 import { helloSettingItems } from './hello/settings';
@@ -59,6 +59,19 @@ export class SearchOperatorsSettingTab extends PluginSettingTab {
 
 	productSettingDefinitions(): SettingDefinitionItem[] {
 		return [
+			...(!isPro()
+				? [
+						proValueCardSettingItem({
+							pluginId: 'search-operators',
+							surface: 'settings',
+							proFeatures: [
+								'Combine queries with OR and NOT operators plus frontmatter property filters',
+								'Save and rerun frequent queries with Ctrl or Cmd + S',
+								'Insert search results as a Markdown list or copy matching note links',
+							],
+						}),
+					]
+				: []),
 			...(this.plugin.pro ? sponsorsSettingItemsWithWhatPro(this.plugin.pro, PRO_UI, () => this.plugin.openWhatPro()) : []),
 			{
 				name: 'Created date property',
