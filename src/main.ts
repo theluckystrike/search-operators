@@ -236,6 +236,7 @@ class SavedSearchModal extends FuzzySuggestModal<string> {
 	) {
 		super(app);
 		this.setPlaceholder('Pick a saved search');
+		this.inputEl.setAttribute('aria-label', 'Pick a saved search');
 	}
 	getItems(): string[] {
 		return this.list;

@@ -32,3 +32,14 @@ it('skips input dispatch when the modal closes before notes finish loading', asy
 	await Promise.resolve();
 	expect(dispatchSpy).not.toHaveBeenCalled();
 });
+
+it('sets accessible input label and live status attributes on the search modal', () => {
+	const plugin = { loadNotes: vi.fn(() => Promise.resolve(0)) } as unknown as SearchOperatorsPlugin;
+	const modal = new OperatorSearchModal({} as App, plugin);
+	expect(modal.inputEl.getAttribute('aria-label')).toBe('Search notes with operators');
+	const status = modal.resultContainerEl.previousElementSibling;
+	expect(status?.classList.contains('search-operators-status')).toBe(true);
+	expect(status?.getAttribute('role')).toBe('status');
+	expect(status?.getAttribute('aria-live')).toBe('polite');
+	expect(status?.getAttribute('aria-atomic')).toBe('true');
+});

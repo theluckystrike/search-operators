@@ -30,7 +30,12 @@ export class OperatorSearchModal extends SuggestModal<Hit> {
 		super(app);
 		this.modalEl.addClass('search-operators-modal');
 		this.setPlaceholder('Type words or operators, for example modified:last-7d');
-		this.statusEl = createDiv({ cls: 'search-operators-status', text: 'Reading notes…' });
+		this.inputEl.setAttribute('aria-label', 'Search notes with operators');
+		this.statusEl = createDiv({
+			cls: 'search-operators-status',
+			text: 'Reading notes…',
+			attr: { role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' },
+		});
 		this.resultContainerEl.before(this.statusEl);
 		this.setInstructions([
 			{ command: '↵', purpose: 'open' },
