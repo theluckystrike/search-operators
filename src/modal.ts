@@ -7,8 +7,9 @@ import type SearchOperatorsPlugin from './main';
 const HELP = 'Try: modified:last-7d · created:>2026-09-01 · linksto:[[Note]] · linkedfrom:[[Note]] · tag:#project · path:Daily';
 
 const pad2 = (n: number): string => String(n).padStart(2, '0');
-/** Local date as YYYY-MM-DD. */
+/** Local date as YYYY-MM-DD, or 'unknown' when the timestamp is not finite. */
 export function ymd(t: number): string {
+	if (!Number.isFinite(t)) return 'unknown';
 	const d = new Date(t);
 	return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
 }
@@ -31,10 +32,11 @@ export class OperatorSearchModal extends SuggestModal<Hit> {
 		this.modalEl.addClass('search-operators-modal');
 		this.setPlaceholder('Type words or operators, for example modified:last-7d');
 		this.inputEl.setAttribute('aria-label', 'Search notes with operators');
+		this.inputEl.setAttribute('aria-describedby', 'search-operators-status');
 		this.statusEl = createDiv({
 			cls: 'search-operators-status',
 			text: 'Reading notes…',
-			attr: { role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' },
+			attr: { id: 'search-operators-status', role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' },
 		});
 		this.resultContainerEl.before(this.statusEl);
 		this.setInstructions([
@@ -136,9 +138,9 @@ export class OperatorSearchModal extends SuggestModal<Hit> {
 		if (hit.preview) this.highlight(el.createDiv({ cls: 'search-operators-preview' }), hit.preview);
 	}
 
-	/** Writes text and marks the text terms with <mark>. */
+	/** Writes text and marks the text terms with <mark>. Longer terms match first so overlapping terms stay intact. */
 	private highlight(el: HTMLElement, text: string): void {
-		const terms = this.terms.filter((t) => t.length > 0);
+		const terms = [...new Set(this.terms.map((t) => t.toLowerCase()).filter((t) => t.length > 0))].sort((a, b) => b.length - a.length);
 		if (!terms.length) {
 			el.setText(text);
 			return;

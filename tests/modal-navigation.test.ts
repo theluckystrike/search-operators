@@ -1,6 +1,6 @@
 import { expect, it, vi } from 'vitest';
 import { Keymap, type App } from 'obsidian';
-import { OperatorSearchModal } from '../src/modal';
+import { OperatorSearchModal, ymd } from '../src/modal';
 import type SearchOperatorsPlugin from '../src/main';
 import type { Hit } from '../src/query';
 it('uses the platform modifier to open a clicked result in a tab', () => {
@@ -42,4 +42,23 @@ it('sets accessible input label and live status attributes on the search modal',
 	expect(status?.getAttribute('role')).toBe('status');
 	expect(status?.getAttribute('aria-live')).toBe('polite');
 	expect(status?.getAttribute('aria-atomic')).toBe('true');
+	expect(modal.inputEl.getAttribute('aria-describedby')).toBe(status?.id);
+});
+
+it('guards non-finite timestamps and highlights longest overlapping terms first', () => {
+	expect(ymd(Number.NaN)).toBe('unknown');
+	expect(ymd(Number.POSITIVE_INFINITY)).toBe('unknown');
+	const plugin = {
+		loadNotes: vi.fn(() => Promise.resolve(0)),
+		settings: { maxResults: 50 },
+		run: vi.fn(() => ({ hits: [], errors: [], blocked: [], empty: false })),
+	} as unknown as SearchOperatorsPlugin;
+	const modal = new OperatorSearchModal({} as App, plugin);
+	(modal as unknown as { ready: boolean }).ready = true;
+	modal.getSuggestions('note notebook');
+	const el = document.createElement('div');
+	modal.renderSuggestion({ path: 'Notebook.md', title: 'My notebook note', created: Number.NaN, modified: Number.NaN, preview: '' }, el);
+	const marks = Array.from(el.querySelectorAll('mark')).map((m) => m.textContent);
+	expect(marks).toEqual(['notebook', 'note']);
+	expect(el.querySelector('.search-operators-meta')?.textContent).toContain('created unknown');
 });
