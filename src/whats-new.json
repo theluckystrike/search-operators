@@ -1,10 +1,10 @@
 {
 	"id": "search-operators",
 	"name": "Search Operators",
-	"version": "1.2.16",
+	"version": "1.2.17",
 	"date": "2026-12-06",
 	"changes": [
-		"Connected the search input to its live status bar via aria-describedby, matched longer overlapping search terms first when highlighting results, and guarded invalid note timestamps."
+		"Added a direct $9/mo monthly Pro option alongside the $29 lifetime option in the settings Pro card with accessible labels."
 	],
 	"tip": "Type linksto:[[Projects/*]] to find notes that link to any note in a folder.",
 	"thanks": "Hi, I am Michael, a solo developer in Poland. Search Operators is one of over 100 small plugins that I make. Thank you for using it to find things in your vault.",
