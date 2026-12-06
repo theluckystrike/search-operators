@@ -211,11 +211,11 @@ MIT
 
 Questions, bugs or plugin ideas? Talk to me and other Obsidian users in [Zovo Chat](https://t.me/+k2MM-BIc7SQ5OWM0) on Telegram. It has a topic for these plugins. You can also open an issue here.
 
-## Thirty-second quickstart
+## 30-second workflow quickstart
 
-1. Open Obsidian Settings, select Community plugins, and enable Search Operators.
-2. Open the Search Operators settings tab to review default vault options.
-3. Run the main command from the Obsidian command palette to test it on any note.
+1. Enable Search Operators in Obsidian Community plugins and run "Search notes with operators" from the command palette (or click the search icon in the ribbon).
+2. Type a date or link query such as `modified:last-7d` or `linksto:[[Project plan]] tag:#work` to narrow your vault with live preview lines.
+3. Press Enter to open the highlighted note, or press Ctrl or Cmd + Enter to open it in a new tab.
 
 ## Free and Pro comparison
 
@@ -230,3 +230,7 @@ Questions, bugs or plugin ideas? Talk to me and other Obsidian users in [Zovo Ch
 - [Start $9/mo monthly Pro (cancel anytime)](https://github.com/sponsors/theluckystrike/sponsorships?sponsor=theluckystrike&tier_id=690564&frequency=recurring)
 - [Try 60 free Obsidian browser tools](https://notemods.com/tools/)
 - [Download 35 Obsidian Starter Vaults](https://notemods.com/starter-vault/)
+
+## Need a custom Obsidian plugin for work
+
+If your team needs a custom search or vault workflow built for your workspace, you can request custom work through [NoteMods Custom](https://notemods.com/custom/) on GitHub. Options cover a $199 tweak, a $999 custom sprint, and a $9,999 same-day dedicated build. For full access to existing plugins, [NoteMods Pro](https://notemods.com/pro/) is available at $9/mo monthly or $29 lifetime.
