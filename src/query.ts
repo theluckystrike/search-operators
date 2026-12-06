@@ -2,6 +2,7 @@
 // No Obsidian imports here, so the golden vectors and unit tests run without the app.
 
 export type DateField = 'created' | 'modified';
+export type CountField = 'links' | 'backlinks';
 export type SortKey = 'relevance' | 'modified' | 'created' | 'name';
 export type PropOp = 'exists' | 'eq' | 'gt' | 'ge' | 'lt' | 'le';
 
@@ -11,9 +12,16 @@ export interface DateRange {
 	to: number | null;
 }
 
+/** An inclusive integer count span [min, max]. null = open end. */
+export interface CountRange {
+	min: number | null;
+	max: number | null;
+}
+
 export type Clause =
 	| { kind: 'text'; value: string; negate: boolean }
 	| { kind: 'date'; field: DateField; range: DateRange; negate: boolean }
+	| { kind: 'count'; field: CountField; range: CountRange; negate: boolean }
 	| { kind: 'linksto' | 'linkedfrom'; target: string; wildcard: boolean; negate: boolean }
 	| { kind: 'tag' | 'path' | 'file'; value: string; negate: boolean }
 	| { kind: 'prop'; key: string; op: PropOp; value: string; negate: boolean };
@@ -74,7 +82,7 @@ export interface SearchResult {
 }
 
 const DAY = 86_400_000;
-const OPERATORS = new Set(['created', 'modified', 'linksto', 'linkedfrom', 'tag', 'path', 'file', 'sort']);
+const OPERATORS = new Set(['created', 'modified', 'linksto', 'linkedfrom', 'links', 'backlinks', 'tag', 'path', 'file', 'sort']);
 const SORTS = new Set<SortKey>(['relevance', 'modified', 'created', 'name']);
 const PREVIEW_MAX = 140;
 
@@ -191,6 +199,32 @@ export function parseDateSpec(spec: string, now: number): DateRange | string {
 	return span;
 }
 
+/**
+ * A non-negative integer count operator value as an inclusive span, or an error text.
+ * 0 = exact count. >3 = strictly more than 3. >= <= < as expected. 1..5 = from 1 to 5 inclusive.
+ */
+export function parseCountSpec(spec: string): CountRange | string {
+	const s = unquote(spec.trim());
+	const bad = `"${s}" is not a count. Use a number like 0, >3, >=2, <5, <=10 or a range like 1..5.`;
+	if (!s) return bad;
+	const range = /^(\d+)\.\.(\d+)$/.exec(s);
+	if (range) {
+		const a = Number(range[1]);
+		const b = Number(range[2]);
+		if (a > b) return `"${s}" ends before it starts.`;
+		return { min: a, max: b };
+	}
+	const m = /^(>=|<=|>|<)?(\d+)$/.exec(s);
+	if (!m) return bad;
+	const op = m[1] ?? '';
+	const n = Number(m[2]);
+	if (op === '>') return { min: n + 1, max: null };
+	if (op === '>=') return { min: n, max: null };
+	if (op === '<') return { min: null, max: n - 1 };
+	if (op === '<=') return { min: null, max: n };
+	return { min: n, max: n };
+}
+
 /** [key], [key:value], [key:>value], [key:>=value], [key:<value], [key:<=value]. */
 function parseProp(body: string): { key: string; op: PropOp; value: string } | null {
 	const i = body.indexOf(':');
@@ -231,6 +265,10 @@ function parseToken(token: string, now: number): Clause | { sort: SortKey } | { 
 	if (op === 'created' || op === 'modified') {
 		const r = parseDateSpec(value, now);
 		return typeof r === 'string' ? { error: `${op}: ${r}` } : { kind: 'date', field: op, range: r, negate };
+	}
+	if (op === 'links' || op === 'backlinks') {
+		const r = parseCountSpec(value);
+		return typeof r === 'string' ? { error: `${op}: ${r}` } : { kind: 'count', field: op, range: r, negate };
 	}
 	if (op === 'linksto' || op === 'linkedfrom') {
 		const target = linkTarget(value);
@@ -371,6 +409,7 @@ function propMatch(fm: Record<string, unknown> | null, c: Extract<Clause, { kind
 }
 
 const inRange = (t: number, r: DateRange): boolean => (r.from === null || t >= r.from) && (r.to === null || t < r.to);
+const inCountRange = (n: number, r: CountRange): boolean => (r.min === null || n >= r.min) && (r.max === null || n <= r.max);
 
 interface Ctx {
 	opts: SearchOptions;
@@ -381,6 +420,8 @@ interface Ctx {
 	/** Wildcard RegExps and linkedfrom target sets, made once for each query, not once for each note. */
 	patterns: Map<string, RegExp>;
 	linkedFrom: Map<string, Set<string>>;
+	/** Incoming link counts per note path, computed lazily on the first backlinks: clause. */
+	backlinkCounts: Map<string, number> | null;
 }
 
 /** Score of one clause on a note: 0 = no match. Text terms score by where they hit. */
@@ -396,6 +437,18 @@ function clauseScore(c: Clause, note: NoteData, times: { created: number; modifi
 		}
 		case 'date':
 			return inRange(c.field === 'created' ? times.created : times.modified, c.range) ? 1 : 0;
+		case 'count': {
+			if (c.field === 'links') return inCountRange(note.links.length, c.range) ? 1 : 0;
+			if (!ctx.backlinkCounts) {
+				ctx.backlinkCounts = new Map();
+				for (const src of ctx.byPath.values()) {
+					for (const dst of src.links) {
+						ctx.backlinkCounts.set(dst, (ctx.backlinkCounts.get(dst) ?? 0) + 1);
+					}
+				}
+			}
+			return inCountRange(ctx.backlinkCounts.get(note.path) ?? 0, c.range) ? 1 : 0;
+		}
 		case 'linksto':
 		case 'linkedfrom': {
 			if (c.wildcard) {
@@ -496,7 +549,7 @@ function sortHits(hits: Hit[], key: SortKey): Hit[] {
 
 /** Runs a query over notes. Sort: sort: operator, else relevance with text terms, else newest modified first. */
 export function search(query: Query, notes: NoteData[], opts: SearchOptions): SearchResult {
-	const ctx: Ctx = { opts, now: query.now, resolve: opts.resolve ?? makeResolver(notes.map((n) => n.path)), byPath: new Map(notes.map((n) => [n.path, n])), errors: new Set(query.errors), patterns: new Map(), linkedFrom: new Map() };
+	const ctx: Ctx = { opts, now: query.now, resolve: opts.resolve ?? makeResolver(notes.map((n) => n.path)), byPath: new Map(notes.map((n) => [n.path, n])), errors: new Set(query.errors), patterns: new Map(), linkedFrom: new Map(), backlinkCounts: null };
 	if (query.errors.length) return { hits: [], errors: [...ctx.errors], blocked: [], empty: !query.groups.length };
 	if (!query.groups.length) return { hits: [], errors: [...ctx.errors], blocked: [], empty: true };
 	if (query.pro.length && !opts.allowPro) return { hits: [], errors: [...ctx.errors], blocked: [...query.pro], empty: false };

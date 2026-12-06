@@ -4,7 +4,7 @@ import { parseQuery, textTerms, type Hit } from './query';
 import { needsPro } from './main';
 import type SearchOperatorsPlugin from './main';
 
-const HELP = 'Try: modified:last-7d · created:>2026-09-01 · linksto:[[Note]] · linkedfrom:[[Note]] · tag:#project · path:Daily';
+const HELP = 'Try: modified:last-7d · created:>2026-09-01 · linksto:[[Note]] · backlinks:0 · links:>3 · tag:#project · path:Daily';
 
 const pad2 = (n: number): string => String(n).padStart(2, '0');
 /** Local date as YYYY-MM-DD, or 'unknown' when the timestamp is not finite. */

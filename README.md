@@ -56,6 +56,10 @@ The command "Find notes that link to the current note" opens the modal with this
 
 Put `*` or `?` in a link target to match a group of notes at once. `linksto:[[Projects/*]]` lists the notes that link to any note in a Projects folder, and `linkedfrom:[[Projects/*]]` lists the notes that the notes in a Projects folder link to. The `*` takes the place of any text and the `?` takes the place of one character. Case does not matter. A pattern matches the path of a note, the end of that path, or the file name, as a link does, so `Projects/*` also finds `Work/Projects/`. For `linksto`, a pattern also matches the link text as written, so a link to a note that does not exist yet still counts, and the search shows no error when no note has the name. This answers forum requests to see what links to a whole folder of notes, not one note at a time.
 
+### Link counts and orphan notes
+
+`links:` filters notes by how many outgoing links they contain, and `backlinks:` filters notes by how many other notes link to them. Use exact numbers (`backlinks:0`), comparisons (`links:>5`, `backlinks:>=2`), or inclusive ranges (`links:1..5`). Combine `backlinks:0 links:0` to find isolated orphan notes with no incoming or outgoing links, or run the "Find orphan notes" command from the command palette. Both operators read from the Obsidian link index without opening note files.
+
 ### Words, tags and paths with a preview line
 
 Each plain word must appear in the title, the path or the text of the note. Put a phrase in quotes: `"search modal"`. Use `\"` for a quote inside the phrase. Regular expression characters are literal text. For one word, a note with the word in its title ranks above a note with the word only in its text. Each result shows the path, the created and modified dates, and one line of the note. When you search for words, the line is the first one with a match, and the words are marked.

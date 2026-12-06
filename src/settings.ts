@@ -97,7 +97,7 @@ export class SearchOperatorsSettingTab extends PluginSettingTab {
 				name: 'Pro features',
 				desc: isPro()
 					? 'Pro is on: OR and NOT, property operators, saved searches and results as a Markdown list.'
-					: 'Free version: text, created:, modified:, linksto:, linkedfrom:, tag:, path:, file: and sort:. Pro adds OR and NOT, property operators like [status:done], saved searches and results as a Markdown list in your note.',
+					: 'Free version: text, created:, modified:, linksto:, linkedfrom:, links:, backlinks:, tag:, path:, file: and sort:. Pro adds OR and NOT, property operators like [status:done], saved searches and results as a Markdown list in your note.',
 			},
 		];
 	}

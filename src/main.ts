@@ -58,6 +58,11 @@ export default class SearchOperatorsPlugin extends Plugin {
 			name: 'Find notes the current note links to',
 			checkCallback: (checking) => this.withActive(checking, (f) => `linkedfrom:[[${f.path.replace(/\.md$/i, '')}]] `),
 		});
+		this.addCommand({
+			id: 'find-orphans',
+			name: 'Find orphan notes',
+			callback: () => this.openSearch('backlinks:0 links:0'),
+		});
 		this.addCommand({ id: 'run-saved', name: 'Run a saved search', callback: () => this.openSaved() });
 		this.addCommand({ id: 'copy-matching-links', name: 'Copy matching note links', callback: () => void this.copyMatchingLinks() });
 		// Opens only on this command, the settings button or the link in the Pro notice. Never at startup.

@@ -1,12 +1,12 @@
 {
 	"id": "search-operators",
 	"name": "Search Operators",
-	"version": "1.2.17",
+	"version": "1.3.0",
 	"date": "2026-12-06",
 	"changes": [
-		"Added a direct $9/mo monthly Pro option alongside the $29 lifetime option in the settings Pro card with accessible labels."
+		"Added links: and backlinks: count operators (exact numbers, comparisons, and ranges) plus a Find orphan notes command."
 	],
-	"tip": "Type linksto:[[Projects/*]] to find notes that link to any note in a folder.",
+	"tip": "Type backlinks:0 links:0 to find isolated orphan notes, or links:>5 to surface hub notes.",
 	"thanks": "Hi, I am Michael, a solo developer in Poland. Search Operators is one of over 100 small plugins that I make. Thank you for using it to find things in your vault.",
 	"related": [
 		{
